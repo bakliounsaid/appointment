@@ -1,25 +1,103 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-    <title>Rendez-vous de montage</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation de montage</title>
 </head>
-<body>
-    <h1>Bonjour, {{ $appointment->name }}</h1>
-    <p>Nous vous informons que la date de montage de vos rideaux a été confirmée et que vos rideaux sont prêts.</p>
-    <p>
-        <strong>Date de montage :</strong> {{ $appointment->formatted_assembly_date }} <br>
-    </p>
-    <p>Pour toute question ou modification de votre rendez-vous, vous pouvez nous contacter par téléphone :</p>
-    <ul>
-        <li><a href="tel:+213671369955">0671369955</a></li>
-        <li><a href="tel:+213560105292">0560105292</a></li>
-        <li><a href="tel:+213667879955">0667879955</a></li>
-    </ul>
-    <p>Ou par e-mail à <a href="mailto:contact@chaima-rideaux.com">contact@chaima-rideaux.com</a>.</p>
-    <p>Vous pouvez aussi visiter notre site web : <a href="https://www.chaima-rideaux.com">www.chaima-rideaux.com</a></p>
-    <p>Si vous avez besoin de nous localiser, veuillez utiliser ce lien pour obtenir l'itinéraire : <a href="https://maps.app.goo.gl/WoJwWXBDZ4URtmDj6" target="_blank">Voir sur Google Maps</a></p>
-    <p>Nous avons hâte de vous rencontrer et de vous offrir nos services.</p>
-    <p>Cordialement, <br>
-    Chaima Rideaux</p>
+<body style="margin:0; padding:0; background-color:#f4f1ec; font-family:Arial, Helvetica, sans-serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f1ec; padding:32px 0;">
+        <tr>
+            <td align="center">
+                <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background-color:#ffffff; border-radius:8px; overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,0.06);">
+
+                    {{-- Header avec logo --}}
+                    <tr>
+                        <td style="background-color:#2c2620; padding:28px 40px; text-align:center;">
+                            <img src="https://chaimarideaux.com/assets/img/photos/logo.png" alt="Chaima Rideaux" width="160" style="display:block; margin:0 auto;">
+                        </td>
+                    </tr>
+
+                    {{-- Bandeau titre --}}
+                    <tr>
+                        <td style="background-color:#b8905a; padding:16px 40px; text-align:center;">
+                            <p style="margin:0; color:#ffffff; font-size:14px; letter-spacing:0.5px; text-transform:uppercase;">Confirmation de montage</p>
+                        </td>
+                    </tr>
+
+                    {{-- Corps --}}
+                    <tr>
+                        <td style="padding:40px;">
+                            <h1 style="margin:0 0 16px; font-size:22px; color:#2c2620;">Bonjour {{ $appointment->firstname }} {{ $appointment->lastname }},</h1>
+                            <p style="margin:0 0 24px; font-size:15px; line-height:1.6; color:#4a4540;">
+                                Nous avons le plaisir de vous confirmer que vos rideaux sont prêts et que la date de montage a été fixée.
+                            </p>
+
+                            {{-- Carte date montage --}}
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#faf7f2; border:1px solid #e8e0d4; border-radius:6px; margin-bottom:28px;">
+                                <tr>
+                                    <td style="padding:20px 24px;">
+                                        <p style="margin:0 0 4px; font-size:12px; color:#8a8378; text-transform:uppercase; letter-spacing:0.5px;">Date de montage</p>
+                                        <p style="margin:0; font-size:18px; color:#2c2620; font-weight:bold;">{{ $appointment->formatted_assembly_date }}</p>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            {{-- Bouton itinéraire --}}
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px;">
+                                <tr>
+                                    <td align="center">
+                                        <a href="https://maps.app.goo.gl/WoJwWXBDZ4URtmDj6" target="_blank"
+                                           style="display:inline-block; background-color:#b8905a; color:#ffffff; text-decoration:none; font-size:14px; font-weight:bold; padding:14px 32px; border-radius:6px;">
+                                            Voir l'itinéraire sur Google Maps
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <hr style="border:none; border-top:1px solid #e8e0d4; margin:0 0 24px;">
+
+                            {{-- Message de clôture --}}
+                            <p style="margin:0 0 24px; font-size:14px; color:#4a4540;">
+                                Une question, besoin de modifier votre rendez-vous de montage ? N'hésitez pas à nous contacter.
+                            </p>
+
+                            {{-- Signature façon email professionnel --}}
+                            <table role="presentation" cellpadding="0" cellspacing="0" style="border-top:1px solid #e8e0d4; padding-top:20px; margin-top:8px;">
+                                <tr>
+                                    <td style="padding-top:20px;">
+                                        <p style="margin:0 0 4px; font-size:15px; color:#2c2620; font-weight:bold;">Cordialement,</p>
+                                        <p style="margin:0 0 12px; font-size:15px; color:#b8905a; font-weight:bold;">L'équipe Chaima Rideaux</p>
+                                        <p style="margin:0 0 2px; font-size:13px; color:#4a4540;">
+                                            ✉️ <a href="mailto:Chaimarideaux@gmail.com" style="color:#4a4540; text-decoration:none;">Chaimarideaux@gmail.com</a>
+                                        </p>
+                                        <p style="margin:0 0 2px; font-size:13px; color:#4a4540;">
+                                            🌐 <a href="https://chaimarideaux.com" style="color:#4a4540; text-decoration:none;">chaimarideaux.com</a>
+                                        </p>
+                                        <p style="margin:0; font-size:13px; color:#4a4540;">
+                                            📞 <a href="tel:+213671369955" style="color:#4a4540; text-decoration:none;">0671 36 99 55</a>
+                                            &nbsp;·&nbsp;
+                                            <a href="tel:+213552419092" style="color:#4a4540; text-decoration:none;">0552 41 90 92</a>
+                                            &nbsp;·&nbsp;
+                                            <a href="tel:+213667879955" style="color:#4a4540; text-decoration:none;">0667 87 99 55</a>
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    {{-- Footer --}}
+                    <tr>
+                        <td style="background-color:#2c2620; padding:24px 40px; text-align:center;">
+                            <p style="margin:0; font-size:13px; color:#b8905a;">Nous avons hâte de vous rencontrer !</p>
+                            <p style="margin:8px 0 0; font-size:12px; color:#8a8378;">&copy; {{ date('Y') }} Chaima Rideaux — Tous droits réservés</p>
+                        </td>
+                    </tr>
+
+                </table>
+            </td>
+        </tr>
+    </table>
 </body>
 </html>
