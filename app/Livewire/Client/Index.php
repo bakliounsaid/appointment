@@ -6,6 +6,7 @@ use App\Mail\NewAppointment;
 use App\Models\Appointment;
 use App\Models\State;
 use App\Models\Status;
+use Cache;
 use Http;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -68,15 +69,38 @@ class Index extends Component
 
     private function reverseGeocode(float $lat, float $lng): string
     {
-        $response = Http::get('https://nominatim.openstreetmap.org/reverse', [
-            'lat' => $lat,
-            'lon' => $lng,
-            'format' => 'json',
-        ]);
+        $cacheKey = 'geocode_' . round($lat, 4) . '_' . round($lng, 4);
 
-        return $response->successful()
-            ? ($response->json('display_name') ?? "{$lat}, {$lng}")
-            : "{$lat}, {$lng}";
+        return Cache::remember($cacheKey, now()->addDay(), function () use ($lat, $lng) {
+            try {
+                $response = Http::timeout(5)->get('https://photon.komoot.io/reverse', [
+                    'lat' => $lat,
+                    'lon' => $lng,
+                ]);
+
+                if (!$response->successful()) {
+                    Log::warning('Photon geocoding failed', ['status' => $response->status()]);
+                    return "{$lat}, {$lng}";
+                }
+
+                $props = $response->json('features.0.properties');
+
+                if (!$props) {
+                    return "{$lat}, {$lng}";
+                }
+
+                $parts = array_filter([
+                    trim(($props['housenumber'] ?? '') . ' ' . ($props['street'] ?? '')),
+                    $props['postcode'] ?? null,
+                    $props['city'] ?? null,
+                ]);
+
+                return !empty($parts) ? implode(', ', $parts) : "{$lat}, {$lng}";
+            } catch (Throwable $e) {
+                Log::warning('Photon geocoding exception: ' . $e->getMessage());
+                return "{$lat}, {$lng}";
+            }
+        });
     }
 
     #[Computed]
