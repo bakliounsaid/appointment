@@ -47,7 +47,7 @@
 
     <!-- Styles -->
     <link rel="stylesheet" href="{{ asset('assets/css/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/client/css/styles.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/client/css/styles.css') }}?v={{ filemtime(public_path('assets/client/css/styles.css')) }}">
 
     @livewireStyles
 
