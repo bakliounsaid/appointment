@@ -30,7 +30,8 @@
 
         <!-- Twitter -->
         <meta name="twitter:title" content="Chaima Rideaux - Décoration de Fenêtres" />
-        <meta name="twitter:description"content="Votre entreprise de décoration et installation de rideaux, et réseaux." />
+        <meta
+            name="twitter:description"content="Votre entreprise de décoration et installation de rideaux, et réseaux." />
         <meta name="twitter:image" content="{{ asset('assets/img/photos/logo.jpg') }}" />
         <meta name="twitter:card" content="summary_large_image" />
     @endif
@@ -47,7 +48,8 @@
 
     <!-- Styles -->
     <link rel="stylesheet" href="{{ asset('assets/css/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/client/css/styles.css') }}?v={{ filemtime(public_path('assets/client/css/styles.css')) }}">
+    <link rel="stylesheet"
+        href="{{ asset('assets/client/css/styles.css') }}?v={{ filemtime(public_path('assets/client/css/styles.css')) }}">
 
     @livewireStyles
 

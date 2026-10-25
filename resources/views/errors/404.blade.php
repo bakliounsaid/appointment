@@ -14,7 +14,8 @@
                 <a class="error-page__button error-page__button--primary" href="{{ route('client.home') }}">
                     {{ __('Back to home') }}
                 </a>
-                <button class="error-page__button error-page__button--secondary" type="button" onclick="window.history.back()">
+                <button class="error-page__button error-page__button--secondary" type="button"
+                    onclick="window.history.back()">
                     {{ __('Go back') }}
                 </button>
             </div>
