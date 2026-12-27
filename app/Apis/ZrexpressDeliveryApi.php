@@ -17,10 +17,10 @@ class ZrexpressDeliveryApi extends HttpHeaders implements DeliveryStrategy
     public function __construct()
     {
        parent::__construct(
-            baseUrl: env('ZRURL') ?? '',
+            baseUrl: config('services.zrexpress.url') ?? '',
             headers: [
-                'key' => env('ZRKEY') ?? '',
-                'token' => env('ZRTOKEN') ?? ''
+                'key' => config('services.zrexpress.key') ?? '',
+                'token' => config('services.zrexpress.token') ?? ''
             ]
         );
     }

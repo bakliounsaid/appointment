@@ -35,7 +35,13 @@ return [
         ],
     ],
     'hubspot' => [
-    'access_token' => env('HUBSPOT_ACCESS_TOKEN'),
-],
+        'access_token' => env('HUBSPOT_ACCESS_TOKEN'),
+    ],
+
+    'zrexpress' => [
+        'url' => env('ZRURL'),
+        'key' => env('ZRKEY'),
+        'token' => env('ZRTOKEN'),
+    ],
 
 ];

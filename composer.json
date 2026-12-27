@@ -8,12 +8,12 @@
         "php": "^8.2",
         "hubspot/api-client": "*",
         "intervention/image": "^3.11",
-        "laravel/framework": "^11.9",
+        "laravel/framework": "^12.77",
         "laravel/tinker": "^2.9",
-        "livewire/livewire": "^3.5",
+        "livewire/livewire": "^3.6.4",
         "realrashid/sweet-alert": "^7.2",
         "spatie/laravel-permission": "^6.9",
-        "staudenmeir/eloquent-has-many-deep": "^1.20"
+        "staudenmeir/eloquent-has-many-deep": "^1.21"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.14",
